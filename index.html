@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bavessh R — Software Developer | Java Full-Stack · AWS Cloud · AI</title>
+<meta name="description" content="Bavessh R — Computer Science Engineering student at SVCE (2028). Java full-stack, AWS cloud and AI projects. Open to internships and placements.">
+<meta property="og:title" content="Bavessh R — Software Developer">
+<meta property="og:description" content="Java Full-Stack · AWS Cloud · AI. Open to internships and placements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10; --bg2:#10141b; --card:#131821; --card2:#171d28; --line:#232b38;
+  --text:#e8ecf2; --muted:#9aa6b8; --dim:#6b778a;
+  --accent:#7cf0b6; --accent2:#5aa8ff; --warn:#ffcc66;
+  --accent-ink:#06110b; --glow:rgba(124,240,182,.16);
+  --radius:18px; --shadow:0 20px 60px -30px rgba(0,0,0,.7);
+  --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --display: "Space Grotesk", var(--font);
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+[data-theme="light"]{
+  --bg:#f6f7f9; --bg2:#eef1f5; --card:#ffffff; --card2:#f7f9fc; --line:#e1e6ee;
+  --text:#0e131b; --muted:#4a5566; --dim:#7a8596;
+  --accent:#0a9f63; --accent2:#2563eb; --warn:#b7791f;
+  --accent-ink:#ffffff; --glow:rgba(10,159,99,.12);
+  --shadow:0 20px 50px -30px rgba(20,30,50,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+/* background grid */
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.bg-glow{position:fixed;width:720px;height:720px;border-radius:50%;filter:blur(120px);z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,var(--glow),transparent 70%);top:-260px;right:-180px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;letter-spacing:.2px}
+.brand .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:14px}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{padding:8px 14px;border-radius:999px;color:var(--muted);font-size:14.5px;font-weight:500;transition:.2s}
+.nav ul a:hover,.nav ul a.active{color:var(--text);background:var(--card)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:var(--accent)}
+.menu-btn{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{box-shadow:0 10px 30px -10px var(--accent)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13.5px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-family:var(--display);font-size:clamp(42px,6.2vw,76px);line-height:1.02;letter-spacing:-2px;margin:22px 0 18px}
+h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rotator{display:inline-block;min-width:8ch;color:var(--accent);font-family:var(--mono);font-size:.42em;letter-spacing:0;vertical-align:middle;border-right:2px solid var(--accent);padding-right:4px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.lead{font-size:18px;color:var(--muted);max-width:560px}
+.lead b{color:var(--text);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.socials{display:flex;gap:10px;margin-top:26px}
+
+/* terminal */
+.term{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font-family:var(--mono);font-size:13.5px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card2)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:8px;color:var(--dim);font-size:12px}
+.term-body{padding:18px 18px 22px;min-height:300px;white-space:pre-wrap;color:var(--muted)}
+.term-body .p{color:var(--accent)}.term-body .k{color:var(--accent2)}.term-body .s{color:var(--warn)}.term-body .t{color:var(--text)}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;animation:caret 1s steps(1) infinite}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.stat b{display:block;font-family:var(--display);font-size:34px;line-height:1;letter-spacing:-1px}
+.stat span{font-size:13.5px;color:var(--muted)}
+
+/* marquee */
+.marquee{margin:46px 0 10px;border-block:1px solid var(--line);overflow:hidden;padding:16px 0;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:scroll 34s linear infinite;font-family:var(--display);font-size:20px;color:var(--dim);font-weight:600}
+.track span::before{content:"◆";color:var(--accent);font-size:11px;margin-right:14px;vertical-align:3px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:88px 0}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.5px}
+h2{font-family:var(--display);font-size:clamp(30px,4vw,46px);letter-spacing:-1.2px;line-height:1.1;margin:10px 0 14px}
+.sub{color:var(--muted);max-width:620px;font-size:17px}
+.head{margin-bottom:42px}
+
+/* experience timeline */
+.timeline{position:relative;display:grid;gap:18px}
+.timeline::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.job{position:relative;padding-left:64px}
+.job .node{position:absolute;left:8px;top:22px;width:28px;height:28px;border-radius:9px;background:var(--card);border:2px solid var(--accent);display:grid;place-items:center;font-size:13px}
+.job-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;transition:.25s}
+.job-card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));transform:translateX(4px)}
+.job-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-family:var(--display);font-size:21px}
+.job .org{color:var(--accent);font-weight:600}
+.when{font-family:var(--mono);font-size:13px;color:var(--dim);padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.job ul{margin:12px 0 14px 18px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+
+/* projects bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.proj{position:relative;grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;cursor:pointer;overflow:hidden;transition:transform .3s,border-color .3s;text-align:left;color:inherit;font:inherit}
+.proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj.big{grid-column:span 4;grid-row:span 2}
+.proj.wide{grid-column:span 3}
+.proj .kind{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.proj h3{font-family:var(--display);font-size:24px;line-height:1.15;letter-spacing:-.4px}
+.proj.big h3{font-size:34px}
+.proj p{color:var(--muted);font-size:15px}
+.proj .more{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--text)}
+.proj .more svg{width:16px;transition:transform .2s}.proj:hover .more svg{transform:translateX(4px)}
+.viz{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:16px;margin:6px 0 4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:4px}
+.chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--accent2),color-mix(in srgb,var(--accent2) 30%,transparent));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.in .chart i{height:var(--h)}
+
+/* modal */
+dialog{margin:auto;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);width:min(680px,92vw);padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(5,8,12,.65);backdrop-filter:blur(4px)}
+.m-head{padding:26px 28px 0;display:flex;justify-content:space-between;gap:16px}
+.m-head h3{font-family:var(--display);font-size:28px;line-height:1.15}
+.m-body{padding:14px 28px 28px;color:var(--muted)}
+.m-body h4{color:var(--text);font-size:14px;font-family:var(--mono);margin:18px 0 6px;color:var(--accent)}
+.m-body ul{margin-left:18px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.sk .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);color:var(--accent);margin-bottom:14px}
+.sk .ico svg{width:22px}
+.sk h3{font-family:var(--display);font-size:18px;margin-bottom:12px}
+.sk .tags{gap:6px}
+.sk .tag{color:var(--text)}
+
+/* achievements */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel h3{font-family:var(--display);font-size:20px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.list{list-style:none;display:grid;gap:10px}
+.list li{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.list li .b{flex:none;font-family:var(--mono);font-size:11.5px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);margin-top:2px}
+.list li .b.gold{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.list li div{font-size:15px}
+.list li small{display:block;color:var(--dim);font-size:13px}
+
+/* education */
+.edu{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.edu .panel p{color:var(--muted)}
+.big-num{font-family:var(--display);font-size:56px;line-height:1;letter-spacing:-2px;color:var(--accent)}
+
+/* contact */
+.contact{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--card)),var(--card));border:1px solid var(--line);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.c-list{display:grid;gap:12px}
+.c-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:.2s}
+.c-item:hover{border-color:var(--accent);transform:translateX(4px)}
+.c-item .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--bg2);color:var(--accent);flex:none}
+.c-item .ico svg{width:20px}
+.c-item small{display:block;color:var(--dim);font-size:12.5px}
+.c-item b{font-weight:600;font-size:15px;word-break:break-all}
+.copy{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
+
+footer{padding:40px 0 60px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* floating */
+.fab{position:fixed;right:22px;bottom:22px;display:grid;gap:10px;z-index:40}
+.fab a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .2s}
+.fab a:hover{transform:scale(1.08)}
+.fab .wa{background:#25d366;color:#fff}.fab .ph{background:var(--accent);color:var(--accent-ink)}
+.fab svg{width:22px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;transition:.3s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:1fr 1fr}
+  .proj,.proj.big,.proj.wide{grid-column:span 2;grid-row:auto}
+  .two,.edu,.contact{grid-template-columns:1fr}
+  .contact{padding:34px}
+  .nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;padding:12px 4vw 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .menu-btn{display:grid}
+  .nav-cta .btn{display:none}
+}
+@media (max-width:560px){
+  .skills{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .term-body{min-height:250px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .bar i{width:var(--w)}.chart i{height:var(--h)}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+
+<header id="top">
+  <nav class="wrap nav">
+    <a href="#" class="brand"><span class="mark">BR</span>Bavessh R</a>
+    <ul id="menu">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn primary" href="Bavessh_R_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Resume</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="reveal">
+      <span class="status"><span class="dot"></span>Open to internships &amp; placements · Batch of 2028</span>
+      <h1>Hi, I'm Bavessh.<br>I build <span class="grad">software that ships.</span><br><span class="rotator" id="rot">full-stack</span></h1>
+      <p class="lead">Pre-final year <b>Computer Science Engineering</b> student at SVCE, Chennai. I've done internships in <b>AWS cloud engineering</b> and <b>Java full-stack development</b>, and I build AI and data tools on the side.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#projects">View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn" href="Bavessh_R_Resume.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Download resume</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+      <div class="socials">
+        <a class="icon-btn" href="https://www.linkedin.com/in/bavessh-r-7a94a3327/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+        <a class="icon-btn" href="https://github.com/Bavessh" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a class="icon-btn" href="mailto:bavesshr827@gmail.com" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="term reveal" aria-label="Profile summary in terminal style">
+      <div class="term-bar"><i></i><i></i><i></i><span>bavessh@svce: ~</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="2">0</b><span>Industry internships</span></div>
+    <div class="stat"><b data-count="4" data-suffix="+">0</b><span>Projects built</span></div>
+    <div class="stat"><b data-count="5">0</b><span>Certifications</span></div>
+    <div class="stat"><b data-count="4">0</b><span>Hackathons &amp; contests</span></div>
+  </div>
+</main>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Java</span><span>Python</span><span>Amazon Web Services</span><span>REST APIs</span><span>HTML &amp; CSS</span><span>Firebase</span><span>GitHub</span><span>Data Analysis</span><span>Full-Stack Development</span><span>Cloud Infrastructure</span>
+    <span>Java</span><span>Python</span><span>Amazon Web Services</span><span>REST APIs</span><span>HTML &amp; CSS</span><span>Firebase</span><span>GitHub</span><span>Data Analysis</span><span>Full-Stack Development</span><span>Cloud Infrastructure</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="head reveal">
+      <span class="eyebrow">// 01 — experience</span>
+      <h2>Where I've worked</h2>
+      <p class="sub">Two internships: one on cloud infrastructure, one on building web applications end to end.</p>
+    </div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="node">☁</div>
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Cloud Engineer Intern</h3><span class="org">8Queens Software Technologies Pvt. Ltd.</span></div>
+            <span class="when">Nov 2024 — Jan 2025 · On-site</span>
+          </div>
+          <ul>
+            <li>Managed deployments and configurations across the company's AWS cloud environment.</li>
+            <li>Monitored server infrastructure and supported uptime and release activities for the team.</li>
+          </ul>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">Cloud Infrastructure</span><span class="tag">Server Administration</span><span class="tag">Deployments</span></div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="node">⌘</div>
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Full Stack Java Developer Intern</h3><span class="org">Approtech R&amp;D Solutions</span></div>
+            <span class="when">May 2026 — Jun 2026</span>
+          </div>
+          <ul>
+            <li>Developed full-stack web application modules using Java technologies.</li>
+            <li>Integrated backend RESTful APIs with front-end application components.</li>
+          </ul>
+          <div class="tags"><span class="tag">Java</span><span class="tag">REST APIs</span><span class="tag">HTML/CSS</span><span class="tag">Full-Stack</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="head reveal">
+      <span class="eyebrow">// 02 — projects</span>
+      <h2>Things I've built</h2>
+      <p class="sub">From an AI interview coach to data and finance tools. Click a card to see the details.</p>
+    </div>
+    <div class="bento">
+      <button class="proj big reveal" data-p="iq">
+        <span class="kind">AI · Featured project</span>
+        <h3>InterviewIQ</h3>
+        <p>An AI-powered interview preparation platform that simulates job interviews and gives candidates instant, data-driven feedback.</p>
+        <div class="viz">
+          <div>communication</div><div class="bar"><i style="--w:86%"></i></div>
+          <div>technical depth</div><div class="bar"><i style="--w:72%"></i></div>
+          <div>confidence</div><div class="bar"><i style="--w:64%"></i></div>
+          <div style="color:var(--dim)">↳ sample feedback view: improvement areas surfaced per answer</div>
+        </div>
+        <div class="tags"><span class="tag">AI</span><span class="tag">Python</span><span class="tag">Evaluation logic</span></div>
+        <span class="more">Case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="proj reveal" data-p="travel">
+        <span class="kind">Data analytics</span>
+        <h3>Travel Analyst</h3>
+        <p>Python tool that finds what drives dynamic flight prices and the best windows to book.</p>
+        <div class="chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:85%"></i><i style="--h:56%"></i><i style="--h:30%"></i><i style="--h:70%"></i></div>
+        <span class="more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="proj reveal" data-p="tax">
+        <span class="kind">FinTech utility</span>
+        <h3>Smart Tax Optimizer</h3>
+        <p>Web program that reviews financial data and suggests tax-saving options through rule-based analysis.</p>
+        <span class="more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="proj wide reveal" data-p="age">
+        <span class="kind">Web utilities</span>
+        <h3>AgeWise &amp; BMI Calculator</h3>
+        <p>Lightweight HTML/CSS utilities with custom logic to compute age and BMI in a clean, user-friendly interface.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript logic</span></div>
+        <span class="more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </button>
+      <a class="proj wide reveal" href="https://github.com/Bavessh" target="_blank" rel="noopener">
+        <span class="kind">Open source</span>
+        <h3>More on GitHub</h3>
+        <p>Code, experiments and works-in-progress live on my GitHub profile.</p>
+        <span class="more">github.com/Bavessh <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="head reveal">
+      <span class="eyebrow">// 03 — skills</span>
+      <h2>My toolkit</h2>
+      <p class="sub">The languages, platforms and tools I use for real work.</p>
+    </div>
+    <div class="skills">
+      <div class="sk reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        <h3>Languages</h3>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+      <div class="sk reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18Z"/></svg></div>
+        <h3>Cloud &amp; Backend</h3>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">REST APIs</span><span class="tag">Server Deployment</span><span class="tag">Cloud Infrastructure</span></div>
+      </div>
+      <div class="sk reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Build &amp; Data</h3>
+        <div class="tags"><span class="tag">Full-Stack Development</span><span class="tag">Data Analysis</span><span class="tag">AI Applications</span></div>
+      </div>
+      <div class="sk reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></svg></div>
+        <h3>Tools</h3>
+        <div class="tags"><span class="tag">GitHub</span><span class="tag">Firebase</span><span class="tag">VS Code</span><span class="tag">Antigravity</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="head reveal">
+      <span class="eyebrow">// 04 — achievements</span>
+      <h2>Awards, hackathons &amp; certifications</h2>
+    </div>
+    <div class="two">
+      <div class="panel reveal">
+        <h3>🏆 Competitions &amp; activities</h3>
+        <ul class="list">
+          <li><span class="b gold">RUNNER-UP</span><div>iCUBE 5.0</div></li>
+          <li><span class="b">HACKATHON</span><div>ISRO Bharatiya Antariksh Hackathon</div></li>
+          <li><span class="b">HACKATHON</span><div>Makeathon 7.0</div></li>
+          <li><span class="b">HACKATHON</span><div>AxioML Hackathon</div></li>
+          <li><span class="b">ORGANISER</span><div>Rota-TechX 2026<small>Organizing team member</small></div></li>
+          <li><span class="b">VOLUNTEER</span><div>Danisara Foundation<small>Event management</small></div></li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>📜 Certifications</h3>
+        <ul class="list">
+          <li><span class="b">BCG X</span><div>Data for Decision Makers Job Simulation<small>Sep 2026</small></div></li>
+          <li><span class="b">TATA</span><div>GenAI Powered Data Analytics Job Simulation<small>Sep 2026</small></div></li>
+          <li><span class="b">NPTEL</span><div>Social Networks</div></li>
+          <li><span class="b">INFOSYS</span><div>Software Design and Development<small>Infosys Springboard</small></div></li>
+          <li><span class="b">UNIATHENA</span><div>Basics of Digital Marketing</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="padding-top:0">
+    <div class="edu">
+      <div class="panel reveal">
+        <span class="eyebrow">// 05 — education</span>
+        <h3 style="font-family:var(--display);font-size:24px;margin:10px 0 6px">B.E. Computer Science and Engineering</h3>
+        <p>Sri Venkateswara College of Engineering (SVCE), Chennai</p>
+        <div class="tags" style="margin-top:14px"><span class="tag">2024 — 2028</span><span class="tag">Pre-final year</span></div>
+      </div>
+      <div class="panel reveal">
+        <span class="eyebrow">// beyond code</span>
+        <h3 style="font-family:var(--display);font-size:24px;margin:10px 0 6px">NCC — Army Wing</h3>
+        <p>Discipline, leadership and teamwork from the National Cadet Corps.</p>
+        <div class="tags" style="margin-top:14px"><span class="tag">English</span><span class="tag">Tamil</span><span class="tag">Telugu</span><span class="tag">German (learning)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact reveal">
+      <div>
+        <span class="eyebrow">// 06 — contact</span>
+        <h2>Hiring for 2027–28?<br>Let's talk.</h2>
+        <p class="sub">I'm looking for software development internships and full-time SDE roles. The quickest way to reach me is email or WhatsApp.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="mailto:bavesshr827@gmail.com?subject=Opportunity%20for%20Bavessh">Email me</a>
+          <a class="btn" href="Bavessh_R_Resume.pdf" download>Download resume</a>
+        </div>
+      </div>
+      <div class="c-list">
+        <a class="c-item" href="mailto:bavesshr827@gmail.com" data-copy="bavesshr827@gmail.com">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span><small>Email</small><b>bavesshr827@gmail.com</b></span><span class="copy">copy</span></a>
+        <a class="c-item" href="tel:+918838082659" data-copy="+91 88380 82659">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <span><small>Phone / WhatsApp</small><b>+91 88380 82659</b></span><span class="copy">copy</span></a>
+        <a class="c-item" href="https://www.linkedin.com/in/bavessh-r-7a94a3327/" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span>
+          <span><small>LinkedIn</small><b>in/bavessh-r-7a94a3327</b></span></a>
+        <a class="c-item" href="https://github.com/Bavessh" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></span>
+          <span><small>GitHub</small><b>github.com/Bavessh</b></span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr"></span> Bavessh R · Chennai, India</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</main>
+
+<div class="fab">
+  <a class="wa" href="https://wa.me/918838082659?text=Hi%20Bavessh%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.9-1.5-4-3.4-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+  <a class="ph" href="tel:+918838082659" aria-label="Call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></a>
+</div>
+
+<dialog id="modal">
+  <div class="m-head"><div><span class="eyebrow" id="mKind"></span><h3 id="mTitle"></h3></div>
+    <button class="icon-btn" id="mClose" aria-label="Close">✕</button></div>
+  <div class="m-body" id="mBody"></div>
+</dialog>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+document.documentElement.classList.add('js');
+// theme
+const root=document.documentElement;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const saved=store.get('theme');
+if(saved) root.dataset.theme=saved;
+else if(matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme='light';
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';store.set('theme',root.dataset.theme)};
+
+// mobile menu
+const menu=document.getElementById('menu');
+document.getElementById('menuBtn').onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// header border + active link
+const header=document.querySelector('header');
+const links=[...menu.querySelectorAll('a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled',scrollY>10);
+  let cur=null; secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<140) cur=i});
+  links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+},{passive:true});
+
+// rotating role
+const roles=['full-stack','cloud / AWS','AI tools','REST APIs','data tools'];
+const rot=document.getElementById('rot'); let ri=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce) setInterval(()=>{ri=(ri+1)%roles.length;rot.textContent=roles[ri]},2200);
+
+// terminal typing
+const lines=[
+  ['p','$ ','t','whoami'],
+  ['','bavessh_r — CSE @ SVCE, Chennai (batch 2028)\n'],
+  ['p','$ ','t','cat experience.txt'],
+  ['k','→ ','','Cloud Engineer Intern · 8Queens'],
+  ['k','→ ','','Full Stack Java Intern · Approtech R&D\n'],
+  ['p','$ ','t','ls projects/'],
+  ['s','InterviewIQ/  TravelAnalyst/  SmartTax/  AgeWise/\n'],
+  ['p','$ ','t','echo $STATUS'],
+  ['p','✔ ','t','open to internships & placements'],
+];
+const term=document.getElementById('term');
+function render(upto){
+  let html='';
+  lines.forEach((l,i)=>{ if(i>=upto) return;
+    for(let j=0;j<l.length;j+=2){ html+= l[j] ? `<span class="${l[j]}">${l[j+1]}</span>` : l[j+1]; }
+    html+='\n';});
+  return html;
+}
+async function typeTerm(){
+  if(reduce){term.innerHTML=render(lines.length)+'<span class="cursor"></span>';return}
+  for(let i=1;i<=lines.length;i++){
+    term.innerHTML=render(i)+'<span class="cursor"></span>';
+    await new Promise(r=>setTimeout(r,i%2?520:260));
+  }
+}
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{
+    const n=+el.dataset.count, suf=el.dataset.suffix||''; let c=0;
+    const t=setInterval(()=>{c++;el.textContent=c+(c===n?suf:'');if(c>=n)clearInterval(t)},reduce?0:140);
+  });
+  if(e.target.classList.contains('term')) typeTerm();
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// project modal
+const P={
+  iq:{k:'AI · Featured project',t:'InterviewIQ — AI-Powered Interview Preparation Platform',
+    b:`<p>An AI application that runs mock job interviews and tells candidates straight away how they did, so they can practise before the real thing.</p>
+    <h4>What I built</h4><ul><li>An interview simulation flow that asks questions and records the candidate's responses.</li><li>Response-evaluation logic that turns answers into performance metrics.</li><li>A feedback view that highlights specific improvement areas for each candidate.</li></ul>
+    <h4>Focus areas</h4><ul><li>AI application development</li><li>Data-driven feedback and scoring</li></ul>`},
+  travel:{k:'Data analytics',t:'Travel Analyst — Flight Pricing & Market Analytics',
+    b:`<p>A Python analysis tool that looks at flight fares to understand why prices change and when it's cheapest to book.</p>
+    <h4>What I did</h4><ul><li>Analysed the variables that influence dynamic flight prices.</li><li>Identified possible optimal booking windows from the data.</li></ul>
+    <h4>Stack</h4><ul><li>Python, data analysis</li></ul>`},
+  tax:{k:'FinTech utility',t:'Smart Tax Optimizer — Financial Planning Utility',
+    b:`<p>A web program that takes a user's financial details and points out where they could save on tax.</p>
+    <h4>What I did</h4><ul><li>Built rule-based analysis that checks user financial data against tax-saving options.</li><li>Presented the matching options back to the user in the web interface.</li></ul>`},
+  age:{k:'Web utilities',t:'AgeWise & BMI Calculator — Web Utility Applications',
+    b:`<p>Two small, fast web utilities: one works out exact age, the other calculates BMI.</p>
+    <h4>What I did</h4><ul><li>Wrote the custom calculation logic for age and health metrics.</li><li>Designed clean, user-friendly interfaces with HTML and CSS.</li></ul>`}
+};
+const modal=document.getElementById('modal');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=P[b.dataset.p];
+  document.getElementById('mKind').textContent=p.k;
+  document.getElementById('mTitle').textContent=p.t;
+  document.getElementById('mBody').innerHTML=p.b;
+  modal.showModal();
+});
+document.getElementById('mClose').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal) modal.close()});
+
+// copy contact
+const toast=document.getElementById('toast');
+document.querySelectorAll('[data-copy]').forEach(a=>a.querySelector('.copy').addEventListener('click',e=>{
+  e.preventDefault(); e.stopPropagation();
+  navigator.clipboard?.writeText(a.dataset.copy);
+  toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),1400);
+}));
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
